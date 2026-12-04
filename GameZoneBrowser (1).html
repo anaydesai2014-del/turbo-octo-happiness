@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fern — GameZone Browser</title>
+<style>
+:root{--bg:#101211;--panel:#191c1b;--panel2:#202423;--text:#f4f5f4;--muted:#929b97;--mint:#a8e5ce;--line:#303936}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-2}.shade{position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 5%,rgba(0,0,0,.23) 100%);z-index:-1;pointer-events:none}
+main{width:min(352px,calc(100vw - 32px));margin:0 auto;padding-top: min(20vh,190px)}
+.brand{text-align:center;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:44px;letter-spacing:-2px;margin:0 0 34px;color:#f4f4f2}
+.search-wrap{position:relative}.search{width:100%;height:38px;background:#1b1e1d;border:1px solid #424946;border-bottom:2px solid var(--mint);border-radius:6px;color:white;padding:0 13px;font-size:13px;outline:none}.search:focus{border-color:var(--mint);box-shadow:0 0 0 2px #a8e5ce22}.hint{text-align:center;color:#777f7b;font-size:10px;margin:8px 0 20px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 9px;font-size:13px;color:#c6cbc8;font-weight:600}.edit{background:#171a19;border:1px solid #252b28;color:#cbd2ce;border-radius:5px;padding:4px 9px;cursor:pointer;font-size:11px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.app{height:74px;background:#171a19;border:1px solid #202624;border-radius:6px;color:white;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:.15s;cursor:pointer}.app:hover{background:#222826;border-color:#62766d;transform:translateY(-2px)}.ico{width:27px;height:27px;border-radius:7px;background:#222725;display:grid;place-items:center;font-size:17px;font-weight:700}.app span:last-child{font-size:11px;max-width:85%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.app.hidden{display:none}.footer{position:fixed;bottom:13px;right:18px;display:flex;gap:14px;color:#9aa29e;font-size:11px}.footer a{color:inherit;text-decoration:none}.footer a:hover{color:white}.toast{position:fixed;bottom:45px;right:18px;background:#1a1e1c;border:1px solid #34423b;border-top:2px solid var(--mint);padding:12px 15px;border-radius:7px;font-size:12px;max-width:290px;color:#dfe5e1}.toast button{float:right;background:none;border:0;color:#aab4af;cursor:pointer;margin-left:10px}.modal{display:none;position:fixed;inset:0;background:#0009;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.dialog{width:min(400px,100%);background:#191e1c;border:1px solid #39433e;border-radius:12px;padding:18px}.dialog h2{font-size:17px;margin:0 0 12px}.dialog p{font-size:12px;color:#aeb8b2;line-height:1.5}.dialog input{width:100%;margin:5px 0;padding:10px;background:#101412;border:1px solid #39433e;border-radius:6px;color:white}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.actions button{padding:8px 12px;border-radius:6px;border:1px solid #3b4841;background:#242c28;color:white;cursor:pointer}.actions .primary{background:#b5ead5;color:#101613;border:0}
+@media(max-height:650px){main{padding-top:8vh}.brand{margin-bottom:20px}.hint{margin-bottom:13px}.app{height:65px}}
+</style></head><body>
+<canvas id="stars"></canvas><div class="shade"></div>
+<main><h1 class="brand">fern</h1>
+<form id="searchForm" class="search-wrap"><input id="search" class="search" placeholder="search..." autocomplete="off" aria-label="Search Google or enter a website"></form>
+<div class="hint">Press <b>Enter</b> to search · <b>Ctrl / ⌘ + K</b> to focus</div>
+<div class="section-head"><span>Quick apps</span><button class="edit" id="editBtn">Edit</button></div>
+<div class="grid" id="grid">
+<a class="app" href="https://www.youtube.com/" target="_blank"><span class="ico">▶</span><span>YouTube</span></a>
+<a class="app" href="https://github.com/" target="_blank"><span class="ico">⌘</span><span>GitHub</span></a>
+<a class="app" href="https://discord.com/app" target="_blank"><span class="ico">☁</span><span>Discord</span></a>
+<a class="app" href="https://www.tiktok.com/" target="_blank"><span class="ico">♪</span><span>TikTok</span></a>
+<a class="app" href="https://www.google.com/" target="_blank"><span class="ico" style="color:#8ab4f8">G</span><span>Google</span></a>
+<a class="app" href="https://x.com/" target="_blank"><span class="ico">𝕏</span><span>Twitter/X</span></a>
+<a class="app" href="https://music.youtube.com/" target="_blank"><span class="ico">♫</span><span>Music</span></a>
+<a class="app" href="https://www.nvidia.com/en-us/geforce-now/" target="_blank"><span class="ico" style="color:#8bdc36">◉</span><span>GeForce NOW</span></a>
+<a class="app" href="https://www.roblox.com/" target="_blank"><span class="ico">▧</span><span>Roblox</span></a>
+<a class="app" href="https://www.crazygames.com/" target="_blank"><span class="ico">🎮</span><span>CrazyGames</span></a>
+<a class="app" href="https://poki.com/" target="_blank"><span class="ico">🕹</span><span>Poki</span></a>
+<a class="app" href="https://www.coolmathgames.com/" target="_blank"><span class="ico">＋</span><span>Coolmath</span></a>
+</div></main>
+<div class="footer"><a href="https://discord.com/" target="_blank">Discord</a><span>·</span><a href="#" id="settings">Settings</a><span>·</span><a href="https://policies.google.com/privacy" target="_blank">Privacy</a></div>
+<div class="toast" id="toast"><button id="closeToast" aria-label="Close">×</button>Welcome to fern. Search the web or open a quick app.</div>
+<div class="modal" id="modal"><div class="dialog"><h2>Customize quick apps</h2><p>Paste a website address to add it to your shortcuts. Changes stay saved in this browser.</p><input id="appName" placeholder="Shortcut name"><input id="appUrl" placeholder="Website URL (https://...)" type="url"><div class="actions"><button id="cancel">Cancel</button><button class="primary" id="add">Add shortcut</button></div></div></div>
+<script>
+const form=document.getElementById('searchForm'),input=document.getElementById('search');
+form.addEventListener('submit',e=>{e.preventDefault();let q=input.value.trim();if(!q)return;let url;if(/^https?:\/\//i.test(q))url=q;else if(/^[\w-]+\.[a-z]{2,}(\/.*)?$/i.test(q)&&!q.includes(' '))url='https://'+q;else url='https://www.google.com/search?q='+encodeURIComponent(q);window.open(url,'_blank','noopener');});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();input.focus()}});
+const modal=document.getElementById('modal');document.getElementById('editBtn').onclick=()=>modal.classList.add('show');document.getElementById('cancel').onclick=()=>modal.classList.remove('show');
+document.getElementById('add').onclick=()=>{let n=document.getElementById('appName').value.trim(),u=document.getElementById('appUrl').value.trim();if(!n||!/^https?:\/\//i.test(u)){alert('Enter a name and a full URL beginning with https://');return}let a=document.createElement('a');a.className='app';a.href=u;a.target='_blank';a.rel='noopener';a.innerHTML='<span class="ico">↗</span><span></span>';a.querySelector('span:last-child').textContent=n;document.getElementById('grid').appendChild(a);modal.classList.remove('show');document.getElementById('appName').value='';document.getElementById('appUrl').value='';};
+document.getElementById('closeToast').onclick=()=>document.getElementById('toast').remove();document.getElementById('settings').onclick=e=>{e.preventDefault();modal.classList.add('show')};
+// Subtle constellation background
+const c=document.getElementById('stars'),ctx=c.getContext('2d');let w,h,pts=[];function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';pts=Array.from({length:90},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.4}))}function draw(){ctx.clearRect(0,0,w,h);pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,p.r*devicePixelRatio,0,Math.PI*2);ctx.fillStyle='rgba(160,218,197,.42)';ctx.fill();for(let j=i+1;j<pts.length;j++){let q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);if(d<145*devicePixelRatio){ctx.strokeStyle=`rgba(139,190,171,${.12*(1-d/(145*devicePixelRatio))})`;ctx.lineWidth=devicePixelRatio;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}});requestAnimationFrame(draw)}resize();draw();addEventListener('resize',resize);
+</script></body></html>
